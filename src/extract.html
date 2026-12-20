@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Outil local : découpe src/intro.mp4 en images WebP pour l'intro du site (à ouvrir via un serveur local). -->
+<html><head><meta charset="utf-8"><title>extract</title></head>
+<body style="background:#111;color:#eee;font:14px sans-serif">
+<video id="v" src="intro.mp4" muted playsinline preload="auto" style="width:480px"></video>
+<p id="s">prêt</p>
+<script>
+window.extract = async (count = 96, width = 1280, q = 0.8) => {
+  const v = document.getElementById('v'), s = document.getElementById('s');
+  if (v.readyState < 1) await new Promise(r => v.addEventListener('loadedmetadata', r, { once: true }));
+  const h = Math.round(v.videoHeight * width / v.videoWidth), c = document.createElement('canvas'); c.width = width; c.height = h;
+  const x = c.getContext('2d'); let total = 0;
+  for (let i = 0; i < count; i++) {
+    const t = 0.02 + (v.duration - 0.08) * i / (count - 1);
+    await new Promise(r => { const to = setTimeout(r, 1500); v.addEventListener('seeked', () => { clearTimeout(to); r(); }, { once: true }); v.currentTime = t; });
+    await new Promise(r => setTimeout(r, 30));
+    x.drawImage(v, 0, 0, width, h);
+    const b = await new Promise(r => c.toBlob(r, 'image/webp', q));
+    total += b.size;
+    await fetch('/save?name=' + String(i + 1).padStart(3, '0') + '.webp', { method: 'POST', body: b });
+    s.textContent = (i + 1) + ' / ' + count;
+  }
+  return { count, width, height: h, duration: v.duration, totalKB: Math.round(total / 1024) };
+};
+</script></body></html>
