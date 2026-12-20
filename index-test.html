@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- AUREL v4 : sections centrées à l'écran, fiche 3:4 allégée avec bouton Commander (WhatsApp), vitrine peu floutée derrière -->
 <!-- AUREL v3 : vitrine directement après le splash (sans intro ni titre), fiche en petit bloc vitré sur gros plan, prix en $ -->
 <!-- AUREL v2 : splash court animé, titre vitrine qui s'efface, fiche en bloc portrait sur fond flouté -->
 <!-- AUREL v1 : intro filmée au défilement + vitrine embuée interactive (WebGL) + fiches + panier démo + rendez-vous FormSubmit -->
@@ -137,6 +138,16 @@ nav.main a.lk:hover::after{transform:scaleX(1);transform-origin:left}
 /* ---------- sections ---------- */
 section.blk{position:relative;padding:clamp(90px,14vw,170px) var(--pad)}
 .shead{max-width:760px;margin:0 auto clamp(44px,6vw,80px);text-align:center}
+/* ordinateur : chaque section occupe l'écran et son contenu est centré (sous l'en-tête) */
+@media (min-width:821px){
+  section.blk{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 50px}
+  #collection .shead{margin-bottom:clamp(28px,4vh,48px)}
+  #collection .shead h2{font-size:clamp(34px,4vw,58px)}
+  #collection .card .im{aspect-ratio:auto;height:min(38vh,360px)}
+  #collection .grid{width:100%}
+  #maison .ms{width:100%}
+  #maison .ms .ph{aspect-ratio:auto;height:min(70vh,640px)}
+}
 .shead h2{font:300 clamp(36px,5vw,70px)/1.04 var(--serif);margin-top:16px}
 .shead h2 em{font-style:italic;color:var(--gold2)}
 .shead p{margin-top:18px;color:var(--mute)}
@@ -221,41 +232,43 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line)}
 .fb{max-width:1300px;margin:50px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:12px}
 
 /* ---------- fiche produit ---------- */
-/* fiche : gros plan plein écran + petit bloc vitré à droite */
-.p-scrim{position:fixed;inset:0;z-index:69;background:#050403;opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s .8s;cursor:pointer}
-.p-scrim.on{opacity:1;visibility:visible;transition:opacity .8s var(--ease)}
-.p-scrim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;opacity:0;transform:scale(1.08);transition:opacity .7s var(--ease),transform 2.4s var(--ease)}
-.p-scrim.on img{transform:scale(1)}
-@media (min-width:821px){.p-scrim img{right:auto;width:min(78%,calc(100% - 420px));object-position:50% 50%;-webkit-mask:linear-gradient(90deg,#000 72%,transparent);mask:linear-gradient(90deg,#000 72%,transparent)}}
-.p-scrim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.15) 30%,rgba(5,4,3,.55) 75%),radial-gradient(ellipse at 40% 50%,transparent 40%,rgba(5,4,3,.6))}
-.piece{position:fixed;z-index:70;top:50%;right:clamp(20px,5vw,96px);width:min(430px,calc(100vw - 32px));max-height:calc(100svh - 120px);overflow-y:auto;scrollbar-width:none;padding:34px 34px 26px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(20,17,14,.35));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);visibility:hidden;opacity:0;transform:translate(24px,-50%);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .7s}
-.piece::-webkit-scrollbar{display:none}
-.piece.open{visibility:visible;opacity:1;transform:translate(0,-50%);transition:opacity .7s .2s var(--ease),transform 1s .2s var(--ease),visibility 0s}
-.piece>*{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.piece.open>*{opacity:1;transform:none}
-.piece.open>*:nth-child(1){transition-delay:.35s}.piece.open>*:nth-child(2){transition-delay:.42s}.piece.open>*:nth-child(3){transition-delay:.49s}
-.piece.open>*:nth-child(4){transition-delay:.56s}.piece.open>*:nth-child(5){transition-delay:.63s}.piece.open>*:nth-child(6){transition-delay:.7s}.piece.open>*:nth-child(7){transition-delay:.77s}
-.p-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.p-tag{font-size:10.5px;letter-spacing:.28em;color:rgba(238,231,220,.78)}
-.p-arrows{display:flex;gap:6px}
-.p-arrows button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.16);font-size:13px;color:rgba(238,231,220,.8);transition:border-color .3s,color .3s}
-.p-arrows button:hover{border-color:var(--gold2);color:var(--gold2)}
-.piece h2{font:300 clamp(40px,3.6vw,54px)/1.02 var(--serif);margin:14px 0 22px}
-.p-specs{border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0}
-.p-specs div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:7px 0;align-items:baseline}
-.p-specs dt{font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(238,231,220,.5)}
-.p-specs dd{font-size:15px;color:var(--ink)}
-.p-opt{margin-top:20px;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 18px;border-radius:12px;border:1px solid rgba(238,231,220,.55);font-size:14px}
-.p-opt span{color:rgba(238,231,220,.85)}
-.p-opt b{font-weight:600}
-.p-add{margin-top:14px;width:100%;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#f3ead8,#ddcca7);color:#17120b;font:700 12.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;box-shadow:0 14px 30px -14px rgba(232,204,147,.6);transition:transform .4s var(--ease),box-shadow .4s}
-.p-add:hover{transform:translateY(-2px);box-shadow:0 20px 36px -14px rgba(232,204,147,.75)}
-.p-add i{font-style:normal;opacity:.45}
-.p-add span:last-child{font-weight:600;letter-spacing:.06em}
-.p-note{margin-top:16px;text-align:center;font-size:12.5px;color:rgba(238,231,220,.6)}
-.p-links{margin-top:16px;display:flex;justify-content:space-between;gap:12px}
-.p-links button{font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(238,231,220,.72);padding:6px 0;transition:color .3s}
-.p-links button:hover{color:var(--gold2)}
+/* fiche : bloc 3:4 à droite, vitrine légèrement floutée derrière (les autres montres restent visibles) */
+.p-scrim{position:fixed;inset:0;z-index:69;background:rgba(6,5,4,.22);backdrop-filter:blur(3px) saturate(.9);-webkit-backdrop-filter:blur(3px) saturate(.9);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:pointer}
+.p-scrim.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.piece{position:fixed;z-index:70;top:50%;right:clamp(20px,5vw,96px);width:min(360px,calc(100vw - 24px));aspect-ratio:3/4;max-height:calc(100vh - 120px);max-height:calc(100svh - 120px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:rgba(15,12,10,.86);border:1px solid rgba(232,204,147,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);visibility:hidden;opacity:0;transform:translate(26px,-50%) scale(.97);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.piece.open{visibility:visible;opacity:1;transform:translate(0,-50%);transition:opacity .6s var(--ease),transform .9s var(--ease),visibility 0s}
+.piece::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(232,204,147,.14) 50%,transparent 65%);transform:translateX(-110%)}
+.piece.open::before{animation:psweep 1.5s .3s var(--ease) forwards}
+@keyframes psweep{to{transform:translateX(110%)}}
+.p-media{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#000}
+.p-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.12);transition:transform 1.5s var(--ease),opacity .45s}
+.piece.open .p-media img{transform:scale(1)}
+.p-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.45),transparent 26%,transparent 62%,rgba(15,12,10,.98));pointer-events:none}
+.p-idx{position:absolute;left:18px;top:18px;z-index:2;font:600 10px/1 var(--sans);letter-spacing:.3em;color:rgba(238,231,220,.85)}
+.p-x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,9,8,.45);display:grid;place-items:center;transition:border-color .3s,transform .5s var(--ease)}
+.p-x:hover{border-color:var(--gold);transform:rotate(90deg)}
+.p-x svg{width:12px;height:12px}
+.p-body{position:relative;z-index:2;flex:none;margin-top:-30px;padding:0 22px 18px}
+.p-body>*{opacity:0;transform:translateY(10px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.piece.open .p-body>*{opacity:1;transform:none}
+.piece.open .p-body>*:nth-child(1){transition-delay:.25s}.piece.open .p-body>*:nth-child(2){transition-delay:.31s}
+.piece.open .p-body>*:nth-child(3){transition-delay:.37s}.piece.open .p-body>*:nth-child(4){transition-delay:.43s}.piece.open .p-body>*:nth-child(5){transition-delay:.49s}
+.p-tag{font-size:9.5px}
+.piece h2{font:300 32px/1.05 var(--serif);margin:7px 0 6px}
+.p-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.p-line span{color:var(--mute);font-size:11.5px;letter-spacing:.06em}
+.p-line b{font:400 24px/1 var(--serif);color:var(--gold2)}
+.p-btns{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-btns a,.p-btns button{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:transform .35s var(--ease),box-shadow .35s,border-color .3s,color .3s}
+.p-order{background:linear-gradient(180deg,#f2e6cc,#d8c398);color:#17110a;box-shadow:0 12px 26px -14px rgba(232,204,147,.7)}
+.p-order:hover{transform:translateY(-2px)}
+.p-add{border:1px solid rgba(238,231,220,.35);color:var(--ink)}
+.p-add:hover{border-color:var(--gold2);color:var(--gold2)}
+.p-foot{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.p-foot .ar{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(238,231,220,.75);transition:border-color .3s,color .3s}
+.p-foot .ar:hover{border-color:var(--gold2);color:var(--gold2)}
+.p-foot #pRdv{font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(238,231,220,.7);transition:color .3s}
+.p-foot #pRdv:hover{color:var(--gold2)}
 .p-close{position:absolute;top:22px;right:var(--pad);z-index:3;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,8,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;transition:border-color .3s,transform .5s var(--ease)}
 .p-close:hover{border-color:var(--gold);transform:rotate(90deg)}
 .p-close svg{width:16px;height:16px}
@@ -347,11 +360,8 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line)}
   .ms,#rdv .wrap{grid-template-columns:1fr}
   .ms .ph{aspect-ratio:5/4}
   form{grid-template-columns:1fr}
-  .piece{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;width:auto;padding:24px 22px 18px;border-radius:18px;transform:translateY(30px);max-height:calc(100svh - 90px)}
+  .piece{top:auto;right:12px;left:auto;bottom:max(12px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 24px));transform:translateY(24px) scale(.97)}
   .piece.open{transform:none}
-  .piece h2{margin:10px 0 14px}
-  .p-scrim img{object-position:50% 30%}
-  .p-specs div{grid-template-columns:100px 1fr}
   .ft{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -470,17 +480,19 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line)}
 </footer>
 
 <!-- Fiche produit -->
-<!-- fond : gros plan de la montre choisie -->
-<div class="p-scrim" id="pScrim"><img id="pImg" alt=""></div>
-<!-- petit bloc vitré -->
+<!-- fond : vitrine légèrement floutée -->
+<div class="p-scrim" id="pScrim"></div>
+<!-- bloc 3:4 -->
 <div class="piece" id="piece" role="dialog" aria-modal="true" aria-labelledby="pName" aria-hidden="true">
-  <div class="p-top"><p class="eyebrow p-tag" id="pTag"></p><div class="p-arrows"><button id="pPrev" aria-label="Précédente" data-ta="aPrev">←</button><button id="pNext" aria-label="Suivante" data-ta="aNext">→</button></div></div>
-  <h2 id="pName"></h2>
-  <dl class="p-specs" id="pSpecs"></dl>
-  <div class="p-opt"><span id="pRef"></span><b id="pPrice"></b></div>
-  <button class="p-add" id="pAdd"><span data-t="add">Ajouter au panier</span><i>·</i><span id="pAddP"></span></button>
-  <p class="p-note" data-t="pNote">Écrin, certificat et livraison assurée offerts avec chaque pièce.</p>
-  <div class="p-links"><button id="pClose">← <span data-t="back">Retour à la vitrine</span></button><button id="pRdv" data-t="tryOn">Essayer en boutique</button></div>
+  <div class="p-media"><img id="pImg" alt=""><span class="p-idx" id="pIdx"></span>
+    <button class="p-x" id="pClose" aria-label="Fermer" data-ta="aClose"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <div class="p-body">
+    <p class="eyebrow p-tag" id="pTag"></p>
+    <h2 id="pName"></h2>
+    <div class="p-line"><span id="pRef"></span><b id="pPrice"></b></div>
+    <div class="p-btns"><a class="p-order" id="pOrder" target="_blank" rel="noopener" data-t="buy">Commander</a><button class="p-add" id="pAdd" data-t="add">Ajouter au panier</button></div>
+    <div class="p-foot"><button class="ar" id="pPrev" aria-label="Précédente" data-ta="aPrev">←</button><button id="pRdv" data-t="tryOn">Essayer en boutique</button><button class="ar" id="pNext" aria-label="Suivante" data-ta="aNext">→</button></div>
+  </div>
 </div>
 
 <!-- Panier -->
@@ -577,7 +589,7 @@ const T = {
     eReq:'Merci de remplir votre nom, votre téléphone, votre e-mail et une date.', eMail:"L'adresse e-mail ne semble pas valide.", eSend:"L'envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.",
     mTitle:'Merci {n}', mText:'Votre demande de rendez-vous est bien enregistrée. Nous vous confirmons le créneau sous 24 h ouvrées.', close:'Fermer',
     fAbout:'Maison horlogère indépendante. Pièces numérotées, présentées sur rendez-vous.', fBoutique:'Boutique', fAddr:'Adresse de la boutique', fHours:'Mar.–Sam. · 10h–19h', fContact:'Contact', fFollow:'Suivre', fDemo:'Site de démonstration — pièces et prix fictifs.',
-    add:'Ajouter au panier', tryOn:'Essayer en boutique', prev:'Précédente', next:'Suivante', back:'Retour à la vitrine', pNote:'Écrin, certificat et livraison assurée offerts avec chaque pièce.',
+    add:'Ajouter au panier', tryOn:'Essayer en boutique', prev:'Précédente', next:'Suivante', buy:'Commander', waBuy:'je souhaite commander la pièce suivante :',
     case:'Boîtier', mvt:'Mouvement', pr:'Réserve de marche', wr:'Étanchéité', strap:'Bracelet',
     cartT:'Votre sélection', total:'Total', order:'Commander via WhatsApp', cartNote:"Démo : le paiement en ligne n'est pas activé.", empty:'Votre sélection est vide.', remove:'Retirer', added:'ajoutée à votre sélection',
     waHello:'Bonjour AUREL, ', waRdv:"je souhaiterais prendre rendez-vous pour découvrir vos montres.", waOrder:'je souhaite commander :',
@@ -594,7 +606,7 @@ const T = {
     eReq:'Please fill in your name, phone, email and a date.', eMail:'The email address does not look valid.', eSend:'Sending failed. Check your connection and try again, or message us on WhatsApp.',
     mTitle:'Thank you {n}', mText:'Your appointment request has been received. We will confirm your slot within 24 business hours.', close:'Close',
     fAbout:'Independent watchmaking house. Numbered pieces, shown by appointment.', fBoutique:'Boutique', fAddr:'Boutique address', fHours:'Tue–Sat · 10am–7pm', fContact:'Contact', fFollow:'Follow', fDemo:'Demo website — fictional pieces and prices.',
-    add:'Add to bag', tryOn:'Try it in store', prev:'Previous', next:'Next', back:'Back to the window', pNote:'Presentation box, certificate and insured delivery included with every piece.',
+    add:'Add to bag', tryOn:'Try it in store', prev:'Previous', next:'Next', buy:'Order now', waBuy:'I would like to order this piece:',
     case:'Case', mvt:'Movement', pr:'Power reserve', wr:'Water resistance', strap:'Strap',
     cartT:'Your selection', total:'Total', order:'Order via WhatsApp', cartNote:'Demo: online payment is not enabled.', empty:'Your selection is empty.', remove:'Remove', added:'added to your selection',
     waHello:'Hello AUREL, ', waRdv:'I would like to book an appointment to see your watches.', waOrder:'I would like to order:',
@@ -930,16 +942,17 @@ $('#grid').addEventListener('click', e => { const c = e.target.closest('.card');
 
 const piece = $('#piece'), pImg = $('#pImg');
 let pIdx = -1, lastFocus = null;
-const SPEC_ROWS = [1, 0, 4]; // mouvement, boîtier, bracelet
 function fillPiece(i) {
   const w = WATCHES[i];
   const im = new Image(); im.onload = () => { pImg.src = w.img; pImg.alt = w.name; pImg.style.opacity = 1; }; im.src = w.img;
-  $('#pTag').textContent = 'N° 0' + (i + 1) + ' · ' + w.tag[lang]; $('#pName').textContent = w.name; $('#pRef').textContent = w.ref;
-  $('#pPrice').textContent = money(w.price); $('#pAddP').textContent = money(w.price);
-  $('#pSpecs').innerHTML = SPEC_ROWS.map(k => w.specs[k]).map(s => `<div><dt>${t(s[0])}</dt><dd>${lang === 'fr' ? s[1] : s[2]}</dd></div>`).join('');
+  $('#pIdx').textContent = '0' + (i + 1) + ' / 05';
+  $('#pTag').textContent = w.tag[lang]; $('#pName').textContent = w.name; $('#pRef').textContent = w.ref;
+  $('#pPrice').textContent = money(w.price);
+  $('#pOrder').href = waUrl(t('waHello') + t('waBuy') + '\n• ' + w.name + ' (' + w.ref + ') — ' + money(w.price));
 }
 function openPiece(i) {
   pIdx = i; pImg.style.opacity = 0; fillPiece(i); lastFocus = document.activeElement;
+  fog.fill(0); hold.fill(1e9); fogDirty = true; // vitrine nette derrière la fiche
   $('#pScrim').classList.add('on');
   piece.classList.add('open'); piece.setAttribute('aria-hidden', 'false'); lockScroll(true);
   setTimeout(() => $('#pAdd').focus({ preventScroll: true }), 500);
@@ -947,17 +960,17 @@ function openPiece(i) {
 function closePiece() {
   if (!piece.classList.contains('open')) return;
   piece.classList.remove('open'); $('#pScrim').classList.remove('on'); piece.setAttribute('aria-hidden', 'true'); lockScroll(false);
+  if (!defogged) hold.fill(1.2); // la buée revient doucement
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 function stepPiece(d) {
   pIdx = (pIdx + d + WATCHES.length) % WATCHES.length;
   pImg.style.opacity = 0;
-  const info = $$('.piece > *'); info.forEach(el => { el.style.transition = 'none'; el.style.opacity = 0; el.style.transform = 'translateX(' + (d * 20) + 'px)'; });
+  const info = $$('.p-body > *'); info.forEach(el => { el.style.transition = 'none'; el.style.opacity = 0; el.style.transform = 'translateX(' + (d * 20) + 'px)'; });
   requestAnimationFrame(() => { fillPiece(pIdx); requestAnimationFrame(() => info.forEach((el, k) => { el.style.transition = `opacity .6s ${k * .04}s var(--ease),transform .6s ${k * .04}s var(--ease)`; el.style.opacity = ''; el.style.transform = ''; })); });
 }
 $('#pClose').addEventListener('click', closePiece);
 $('#pScrim').addEventListener('click', closePiece);
-$('#pTag').addEventListener('click', e => e.stopPropagation());
 $('#pPrev').addEventListener('click', () => stepPiece(-1));
 $('#pNext').addEventListener('click', () => stepPiece(1));
 $('#pAdd').addEventListener('click', () => addToCart(pIdx));
